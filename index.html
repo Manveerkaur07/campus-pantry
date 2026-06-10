@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Pantry</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="#top" aria-label="Campus Pantry home">
+        <span class="brand-mark">CP</span>
+        <span>Campus Pantry</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#account">Login</a>
+        <a href="#meals">Meals</a>
+        <a href="#map">Support</a>
+        <a href="#planner">Planner</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Student food support made simple</p>
+          <h1>Find affordable meals before the next class starts.</h1>
+          <p>
+            Campus Pantry helps students compare low-cost recipes, nearby
+            food-support spots, and weekly spending in one calm dashboard.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#meals">Browse meals</a>
+            <a class="secondary-action" href="#planner">Plan budget</a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of a student meal planner">
+          <img src="assets/pantry-hero.svg" alt="A bright meal-planning dashboard with groceries and recipes" />
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Campus Pantry highlights">
+        <article>
+          <strong>$4.80</strong>
+          <span>average recipe cost</span>
+        </article>
+        <article>
+          <strong>18</strong>
+          <span>support locations</span>
+        </article>
+        <article>
+          <strong>25 min</strong>
+          <span>average cook time</span>
+        </article>
+      </section>
+
+      <section id="account" class="account-band">
+        <div class="section-heading">
+          <p class="eyebrow">Login area</p>
+          <h2>Sign in to manage meals.</h2>
+        </div>
+        <div class="account-layout">
+          <form id="loginForm" class="login-panel">
+            <label>
+              Name
+              <input id="nameInput" type="text" placeholder="Your name" />
+            </label>
+            <label>
+              Student email or ID
+              <input id="emailInput" type="text" placeholder="example@student.edu" required />
+            </label>
+            <label>
+              Password
+              <input id="passwordInput" type="password" placeholder="Minimum 4 characters" required />
+            </label>
+            <div class="auth-actions">
+              <button class="primary-action" type="submit" name="authAction" value="login">Login</button>
+              <button class="secondary-action" type="submit" name="authAction" value="register">Create account</button>
+            </div>
+            <p id="loginMessage" class="form-message">Create an account with your own student ID, then log in.</p>
+          </form>
+
+          <div id="userPanel" class="user-panel" hidden>
+            <p class="eyebrow">Logged in</p>
+            <h3 id="userName">Student user</h3>
+            <p>You can now add, edit, and delete meal cards in the CRUD manager.</p>
+            <button id="logoutButton" class="secondary-action" type="button">Logout</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="meals" class="section-shell">
+        <div class="section-heading">
+          <p class="eyebrow">Meal finder</p>
+          <h2>Choose recipes by budget, time, and diet.</h2>
+        </div>
+
+        <div class="toolbar" aria-label="Meal filters">
+          <label>
+            Search
+            <input id="searchInput" type="search" placeholder="rice, wrap, pasta..." />
+          </label>
+          <label>
+            Max cost
+            <select id="costFilter">
+              <option value="all">Any cost</option>
+              <option value="4">Under $4</option>
+              <option value="6">Under $6</option>
+              <option value="8">Under $8</option>
+            </select>
+          </label>
+          <label>
+            Diet
+            <select id="dietFilter">
+              <option value="all">All diets</option>
+              <option value="Vegetarian">Vegetarian</option>
+              <option value="Vegan">Vegan</option>
+              <option value="High protein">High protein</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="mealGrid" class="meal-grid" aria-live="polite"></div>
+
+        <div id="crudPanel" class="crud-panel" hidden>
+          <div class="crud-heading">
+            <div>
+              <p class="eyebrow">CRUD manager</p>
+              <h3>Add or update meal records.</h3>
+            </div>
+            <button id="resetMealsButton" class="secondary-action" type="button">Reset meals</button>
+          </div>
+
+          <form id="mealForm" class="meal-form">
+            <input id="mealIdInput" type="hidden" />
+            <label>
+              Meal name
+              <input id="mealNameInput" type="text" placeholder="Example: Veggie Toastie" required />
+            </label>
+            <label>
+              Cost
+              <input id="mealCostInput" type="number" min="1" max="30" step="0.05" placeholder="4.50" required />
+            </label>
+            <label>
+              Time
+              <input id="mealTimeInput" type="number" min="5" max="120" step="1" placeholder="15" required />
+            </label>
+            <label>
+              Diet
+              <select id="mealDietInput" required>
+                <option value="Vegetarian">Vegetarian</option>
+                <option value="Vegan">Vegan</option>
+                <option value="High protein">High protein</option>
+              </select>
+            </label>
+            <label class="wide-field">
+              Summary
+              <input id="mealSummaryInput" type="text" placeholder="Short description of the meal" required />
+            </label>
+            <label>
+              Icon
+              <input id="mealIconInput" type="text" maxlength="2" value="🥪" required />
+            </label>
+            <label>
+              Card colour
+              <input id="mealColorInput" type="color" value="#dff4e7" />
+            </label>
+            <div class="form-actions">
+              <button id="saveMealButton" class="primary-action" type="submit">Add meal</button>
+              <button id="cancelEditButton" class="secondary-action" type="button" hidden>Cancel edit</button>
+            </div>
+          </form>
+          <p id="crudMessage" class="form-message">Login is required before editing meals.</p>
+        </div>
+      </section>
+
+      <section id="map" class="support-band">
+        <div class="section-heading">
+          <p class="eyebrow">Nearby support</p>
+          <h2>Food help without the awkward searching.</h2>
+        </div>
+        <div class="support-layout">
+          <div class="campus-map" aria-label="Campus support map">
+            <button class="map-pin active" data-place="Library Pantry" style="left: 54%; top: 28%">1</button>
+            <button class="map-pin" data-place="Student Union Meals" style="left: 25%; top: 58%">2</button>
+            <button class="map-pin" data-place="Community Fridge" style="left: 72%; top: 66%">3</button>
+            <span class="path path-one"></span>
+            <span class="path path-two"></span>
+          </div>
+          <article id="placeCard" class="place-card">
+            <p class="eyebrow">Open today</p>
+            <h3>Library Pantry</h3>
+            <p>Free staples, fruit, cereal, and hygiene packs. Student ID required only for first visit.</p>
+            <dl>
+              <div><dt>Hours</dt><dd>10:00 AM - 4:00 PM</dd></div>
+              <div><dt>Walk</dt><dd>6 minutes</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <section id="planner" class="planner section-shell">
+        <div class="section-heading">
+          <p class="eyebrow">Weekly planner</p>
+          <h2>Build a simple food budget.</h2>
+        </div>
+        <div class="planner-panel">
+          <form class="budget-form">
+            <label>
+              Weekly food budget
+              <input id="budgetInput" type="number" min="10" max="250" value="55" />
+            </label>
+            <label>
+              Meals needed
+              <input id="mealsInput" type="number" min="1" max="30" value="12" />
+            </label>
+          </form>
+          <div class="budget-result" aria-live="polite">
+            <span>Target per meal</span>
+            <strong id="mealBudget">$4.58</strong>
+            <p id="budgetMessage">You can build a balanced week using the low-cost recipe list.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Campus Pantry - Web Development Project</p>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
